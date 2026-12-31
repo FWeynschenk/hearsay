@@ -31,12 +31,16 @@ export const M={
 // k(colour, ...cuts): what is glued behind these holes. Without it the card shows through
 export const k=(col,...d)=>({k:col,d});
 // sheets of paper, the lowest first. {c: colour, s: outline, cut: holes, top: bits left standing in the holes}
-export function svg(sheets,px=800){
+// more than one sheet deep: put a whole person somewhere in a picture
+export const place=(sheets,x,y,s,flip=0,r=0)=>sheets.map(h=>({...h,s:[at(x,y,s,r,flip,...h.s)],cut:h.cut&&[at(x,y,s,r,flip,...h.cut)],top:h.top&&[at(x,y,s,r,flip,...h.top)]}));
+// z: how far a sheet stands off the one behind it. {raw}: light, laid straight on
+export function svg(sheets,px=800,{x=-3.5,y=-.6,w=107,h=107}={}){
  const walk=(a,col,out)=>{for(const d of a){if(!d)continue;if(Array.isArray(d))walk(d,col,out);else if(d.k)walk(d.d,d.k,out);else if(d.t)walk(d.d,col,out.at(d.t));else out.push(d,col)}return out};
  const bag=(t='',L=[])=>({L,at:n=>bag(t+' '+n,L),push:(d,c)=>L.push([d,c,t])}),flat=a=>walk(a,CREAM,bag()).L;
  const ps=(L,fill,more='')=>L.map(([d,c,t])=>`<path d="${d}"${t?` transform="${t}"`:''} fill="${fill||c}"${more?` stroke="${fill||c}" stroke-width="${more}"`:''}/>`).join('');
- return`<svg xmlns="http://www.w3.org/2000/svg" width="${px}" height="${px}" viewBox="-3.5 -.6 107 107"><defs>
- <filter id="sh" filterUnits="userSpaceOnUse" x="-5" y="-5" width="112" height="114"><feDropShadow dx=".26" dy=".5" stdDeviation=".4" flood-color="#2a1608" flood-opacity=".62"/></filter>
- <filter id="pp" filterUnits="userSpaceOnUse" x="-5" y="-5" width="112" height="114" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="1.1 .8" numOctaves="4" seed="4" result="n"/><feColorMatrix in="n" values="0 0 0 0 1  0 0 0 0 .92  0 0 0 0 .82  .10 .10 0 0 -.068"/><feComposite in2="SourceGraphic" operator="in" result="g"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="g"/></feMerge></filter>
- ${sheets.map((h,i)=>`<mask id="m${i}_" maskUnits="userSpaceOnUse" x="-20" y="-20" width="150" height="150"><rect x="-20" y="-20" width="150" height="150" fill="#fff"/>${ps(flat(h.cut||[]),'#000')}</mask>`).join('')}</defs>
- ${sheets.map((h,i)=>`${h.bare?'':`<g filter="url(#pp)">${ps(flat(h.cut||[]),'',.9)}</g>`}<g filter="url(#sh)"><g filter="url(#pp)"><g mask="url(#m${i}_)">${ps(flat(h.s),h.c)}</g>${ps(flat(h.top||[]),h.c)}</g></g>`).join('')}</svg>`}
+ const box=`filterUnits="userSpaceOnUse" x="${x-2}" y="${y-2}" width="${w+4}" height="${h+4}"`,zs=[...new Set(sheets.map(q=>q.z||1))],id=z=>'sh'+String(z).replace('.','_');
+ return`<svg xmlns="http://www.w3.org/2000/svg" width="${px}" height="${px*h/w}" viewBox="${x} ${y} ${w} ${h}"><defs>
+ ${zs.map(z=>`<filter id="${id(z)}" ${box}><feDropShadow dx="${.26*z}" dy="${.5*z}" stdDeviation="${.4*z}" flood-color="#2a1608" flood-opacity="${.62-.03*z}"/></filter>`).join('')}
+ <filter id="pp" ${box} color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="1.1 .8" numOctaves="4" seed="4" result="n"/><feColorMatrix in="n" values="0 0 0 0 1  0 0 0 0 .92  0 0 0 0 .82  .10 .10 0 0 -.068"/><feComposite in2="SourceGraphic" operator="in" result="g"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="g"/></feMerge></filter>
+ ${sheets.map((q,i)=>q.raw?'':`<mask id="m${i}_" maskUnits="userSpaceOnUse" x="${x-9}" y="${y-9}" width="${w+18}" height="${h+18}"><rect x="${x-9}" y="${y-9}" width="${w+18}" height="${h+18}" fill="#fff"/>${ps(flat(q.cut||[]),'#000')}</mask>`).join('')}</defs>
+ ${sheets.map((q,i)=>q.raw||`${q.bare?'':`<g filter="url(#pp)">${ps(flat(q.cut||[]),'',.9)}</g>`}<g filter="url(#${id(q.z||1)})"><g filter="url(#pp)"><g mask="url(#m${i}_)">${ps(flat(q.s),q.c)}</g>${ps(flat(q.top||[]),q.c)}</g></g>`).join('')}</svg>`}
