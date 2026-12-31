@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hearsay</title>
+<meta name="claude:search" content="Hearsay is a story puzzle game about a mapmaker's daughter in Amsterdam in 1655. She draws a sea she has never seen from what sailors tell her, and then they sail by what she drew. Every teller is wrong in their own way, and the player works out how with pencil lines on a chart. The chart is a hand-coloured copper engraving and the people are painted on Delft blue tiles, with seven chapters and three endings. A deduction game in the spirit of Return of the Obra Dinn.">
+<meta name="description" content="You draw the sea from what sailors tell you. Then they sail by what you drew. A story puzzle in copper engraving and Delft blue, free in the browser.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#7d1f1a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f6ecd2'/%3E%3Cpath d='M16 3l3 10-3 3-3-3zM16 29l-3-10 3-3 3 3z' fill='%232f5b94'/%3E%3Cpath d='M3 16l10-3 3 3-3 3zM29 16l-10 3-3-3 3-3z' fill='%23d6452f'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fell-big.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="view"></canvas>
+<canvas id="over" aria-label="The chart. Drag from an island to draw a pencil line."></canvas>
+<aside id="panel" hidden>
+  <div id="card"><img id="face" alt=""><div id="who"><b></b><span></span></div></div>
+  <div id="tabs" role="tablist"></div>
+  <p id="note"></p>
+  <div id="says"></div>
+  <div id="acts"></div>
+</aside>
+<div id="bar"><div id="tools" hidden></div><p id="tip"></p><div id="tray"></div></div>
+<p id="caption" aria-live="polite" hidden></p>
+<section id="scene" hidden><img alt=""><div><p></p><button class="ink">Go on</button></div></section>
+<section id="print" hidden><div><canvas></canvas><button class="ink">Hang it back</button></div></section>
+<section id="label" hidden></section>
+<main id="title">
+  <picture><source media="(max-aspect-ratio:1/1)" srcset="assets/titletall.webp"><img src="assets/title.webp" alt="A wall of blue and white tiles: a ship under full sail meets a sea monster with two spouts"></picture>
+  <div><h1>Hearsay</h1><p>You draw the sea from what sailors tell you.<br>Then they sail by what you drew.</p><div id="start"><span id="load">Unrolling the sheet</span></div></div>
+</main>
+<nav id="menu"><button id="snd" aria-pressed="true">Sound on</button><button id="full">Full screen</button></nav>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+{"name":"hearsay","private":true,"type":"module","description":"You draw the sea from what sailors tell you. Then they sail by what you drew.","scripts":{"start":"npx serve . --listen 3017","test":"node tools/play.mjs"}}
