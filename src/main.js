@@ -91,7 +91,7 @@ let colourList=[];
 // ---------- panel
 const rich=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\*(.+?)\*/g,'<em>$1</em>');
 let talk={who:null,until:0,next:0,f:0};
-function setFace(who){if(!who)return;talk.who=who;talk.f=0;$('#face').src=face(who,0);$('#face').alt='Delft tile with '+PEOPLE[who].name;$('#who b').textContent=PEOPLE[who].name;$('#who span').textContent=PEOPLE[who].role}
+function setFace(who){if(!who)return;talk.who=who;talk.f=0;$('#face').src=face(who,0);$('#face').alt='Cut paper portrait of '+PEOPLE[who].name;$('#who b').textContent=PEOPLE[who].name;$('#who span').textContent=PEOPLE[who].role}
 function blink(){const fr=FRAMES[talk.who];if(!fr||panel.hidden)return;if(time<talk.until&&fr.includes(2)&&!still){if(time>talk.next){talk.f=talk.f===2?0:2;talk.next=time+.09+Math.random()*.13;$('#face').src=face(talk.who,talk.f)}}
  else if(talk.f===2){talk.f=0;$('#face').src=face(talk.who,0);talk.next=time+2}else if(time>talk.next&&fr.includes(1)&&!still){talk.f=talk.f?0:1;$('#face').src=face(talk.who,talk.f);talk.next=time+(talk.f?.13:2.2+Math.random()*3.5)}}
 function open(o){panelOpen=true;document.body.classList.add('table');panel.hidden=false;panel.scrollTop=0;requestAnimationFrame(()=>panel.classList.remove('away'));if(!goal)goal=home()}

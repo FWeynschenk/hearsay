@@ -19,7 +19,7 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 #panel{position:fixed;right:18px;top:18px;bottom:18px;width:calc(var(--pw) - 18px);display:flex;flex-direction:column;background:radial-gradient(120% 90% at 30% 20%,#faf2dd,#f0e2c0);box-shadow:0 14px 40px #2a0503aa,0 1px 0 #fff8 inset;overflow:hidden;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .4s;transform:rotate(.35deg);padding-bottom:8px}
 #panel.away{transform:translateX(115%) rotate(3deg);opacity:0;pointer-events:none}
 #card{position:relative;flex:none;margin:14px 14px 0;display:flex;flex-direction:column;align-items:center}
-#face{display:block;width:var(--fh,40vh);height:var(--fh,40vh);box-shadow:0 1px 2px #0007,0 5px 14px #2a130755;background:#eef0ec}
+#face{display:block;width:var(--fh,40vh);height:var(--fh,40vh);border-bottom:1.5px solid var(--ink)}
 #who{display:flex;gap:.5em;align-items:baseline;justify-content:center;padding:.3em .5em 0;flex-wrap:wrap}
 #card.side{flex-direction:row;gap:16px}#card.side #who{flex-direction:column;gap:.1em;align-items:flex-start;padding:0}#card.side #who b{font-size:30px}
 #who b{font:24px/1.1 FellSC,Georgia,serif}#who span{font-style:italic}
